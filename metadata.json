@@ -1,0 +1,6 @@
+{
+  "name": "ClassBridge",
+  "description": "A unified school management and learning portal with role-based views for teachers, students, parents, and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized school administrator UID mapping.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "DirectoryUser": {
+      "title": "DirectoryUser",
+      "description": "Admin-managed school member directory keyed by encoded lowercase email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student", "parent"] },
+        "section": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "rollNo": { "type": "number" },
+        "parentEmail": { "type": "string", "maxLength": 200 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "section", "createdByUid", "createdAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Academic roster entry with attendance and exam marks.",
+      "type": "object",
+      "properties": {
+        "rollNo": { "type": "number" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "section": { "type": "string", "maxLength": 40 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "ownerEmail": { "type": "string", "maxLength": 200 },
+        "parentEmail": { "type": "string", "maxLength": 200 },
+        "attendanceHistoryPct": { "type": "number" },
+        "todayStatus": { "type": "string", "enum": ["Present", "Absent", "Late", "Excused"] },
+        "marks": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rollNo", "name", "section", "parentName", "ownerEmail", "parentEmail", "attendanceHistoryPct", "todayStatus", "marks", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Classwork or homework published by a teacher.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "dueDate": { "type": "string", "maxLength": 60 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "postedBy": { "type": "string", "maxLength": 120 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subject", "dueDate", "instructions", "postedBy", "createdByUid", "createdAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student assignment submission and awarded grade.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentEmail": { "type": "string", "maxLength": 200 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 600 },
+        "grade": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Submitted", "Graded"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "studentEmail", "studentName", "studentUid", "note", "grade", "status", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "School circular or announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "audience": { "type": "string", "enum": ["All", "Students", "Parents", "Teachers"] },
+        "author": { "type": "string", "maxLength": 120 },
+        "dateLabel": { "type": "string", "maxLength": 60 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "audience", "author", "dateLabel", "createdByUid", "createdAt"]
+    },
+    "FeeInvoice": {
+      "title": "FeeInvoice",
+      "description": "Student tuition or activity fee installment.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 200 },
+        "parentEmail": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "maxLength": 140 },
+        "dueDate": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Overdue"] },
+        "paidOn": { "type": "string", "maxLength": 60 },
+        "receiptNo": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "studentEmail", "parentEmail", "title", "dueDate", "amount", "status", "updatedAt"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Student absence request awaiting approval.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 200 },
+        "parentEmail": { "type": "string", "maxLength": 200 },
+        "dateRange": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "submittedBy": { "type": "string", "maxLength": 120 },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Declined"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "studentEmail", "parentEmail", "dateRange", "reason", "submittedBy", "submittedByUid", "status", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Parent-teacher communication message.",
+      "type": "object",
+      "properties": {
+        "senderRole": { "type": "string", "enum": ["teacher", "parent", "admin", "student"] },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "timeLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderRole", "senderName", "senderUid", "text", "timeLabel", "createdAt"]
+    },
+    "LibraryBook": {
+      "title": "LibraryBook",
+      "description": "School library book record and loan status.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "author": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "isbn": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Available", "Issued"] },
+        "issuedToName": { "type": "string", "maxLength": 120 },
+        "dueDate": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "author", "category", "isbn", "status", "updatedAt"]
+    },
+    "TransportRoute": {
+      "title": "TransportRoute",
+      "description": "School bus route tracking entry.",
+      "type": "object",
+      "properties": {
+        "routeCode": { "type": "string", "maxLength": 20 },
+        "routeName": { "type": "string", "maxLength": 120 },
+        "driverName": { "type": "string", "maxLength": 120 },
+        "vehicleNo": { "type": "string", "maxLength": 40 },
+        "currentStop": { "type": "string", "maxLength": 120 },
+        "nextStop": { "type": "string", "maxLength": 120 },
+        "etaMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["On Time", "Delayed", "Completed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routeCode", "routeName", "driverName", "vehicleNo", "currentStop", "nextStop", "etaMinutes", "status", "updatedAt"]
+    },
+    "SchoolEvent": {
+      "title": "SchoolEvent",
+      "description": "Calendar event for academics, sports, or celebrations.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 60 },
+        "time": { "type": "string", "maxLength": 60 },
+        "category": { "type": "string", "enum": ["Academic", "Sports", "Competition", "Holiday", "Meeting"] },
+        "location": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "time", "category", "location", "description", "createdByUid", "createdAt"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "Class timetable period entry.",
+      "type": "object",
+      "properties": {
+        "day": { "type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
+        "period": { "type": "number" },
+        "time": { "type": "string", "maxLength": 40 },
+        "section": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "teacher": { "type": "string", "maxLength": 120 },
+        "room": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["day", "period", "time", "section", "subject", "teacher", "room", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin UIDs allowed full ERP control." },
+    "/directory/{emailKey}": { "schema": { "$ref": "#/entities/DirectoryUser" }, "description": "Email-to-role directory managed by Admin." },
+    "/students/{studentId}": { "schema": { "$ref": "#/entities/StudentRecord" }, "description": "Student roster, attendance, and exam marks." },
+    "/assignments/{assignmentId}": { "schema": { "$ref": "#/entities/Assignment" }, "description": "Published homework and assignments." },
+    "/submissions/{submissionId}": { "schema": { "$ref": "#/entities/Submission" }, "description": "Student assignment submissions." },
+    "/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "School circulars and notices." },
+    "/fees/{feeId}": { "schema": { "$ref": "#/entities/FeeInvoice" }, "description": "Tuition and activity fee invoices." },
+    "/leaves/{leaveId}": { "schema": { "$ref": "#/entities/LeaveRequest" }, "description": "Leave requests and approval status." },
+    "/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Parent-teacher communication messages." },
+    "/library/{bookId}": { "schema": { "$ref": "#/entities/LibraryBook" }, "description": "School library books and issue state." },
+    "/transport/{routeId}": { "schema": { "$ref": "#/entities/TransportRoute" }, "description": "School bus routes and ETA tracking." },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/SchoolEvent" }, "description": "School events calendar." },
+    "/timetable/{slotId}": { "schema": { "$ref": "#/entities/TimetableSlot" }, "description": "School class timetable schedule." }
+  }
+}
